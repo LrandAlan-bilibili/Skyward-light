@@ -15,25 +15,23 @@ jobs:
           ref: 99785c206255ca791ecbda7babbb6be8f42b0d2b
           persist-credentials: false
       - uses: ./.github/actions/setup
-      - name: MTK LED fallback
+      - name: Apply MTK fstab support
         run: |
           python3 - <<'PY'
           from pathlib import Path
-          p=Path('crates/skyward/src/ui.rs')
+          p=Path('crates/skyward-block/src/fstab.rs')
           s=p.read_text()
-          a='    fn open() -> Result<Self> {'
-          i=s.index(a,s.index('impl Backlight {'))+len(a)
-          s=s[:i]+'''
-                  if let Ok(panel) = Self::standard_panel() { return Ok(panel); }
-                  let led = Path::new("/sys/class/leds/lcd-backlight");
-                  let path = led.join("brightness");
-                  let top: u32 = fs::read_to_string(led.join("max_brightness")).context("MTK lcd-backlight max_brightness")?.trim().parse()?;
-                  if top == 0 { return Err(anyhow!("MTK backlight maximum is zero")); }
-                  let level: u32 = fs::read_to_string(&path).context("MTK lcd-backlight brightness")?.trim().parse()?;
-                  Ok(Self { path, top, level })
-              }
-              fn standard_panel() -> Result<Self> {'''+s[i:]
-          p.write_text(s)
+          old='pub const FILES: [&str; 2] = ["/vendor/etc/fstab.qcom", "/odm/etc/fstab.qcom"];'
+          new='''// MTK devices commonly expose their active table as fstab.mt6833 rather than
+          // the Qualcomm fstab.qcom names. Keep the Qualcomm paths for upstream devices.
+          pub const FILES: [&str; 4] = [
+              "/vendor/etc/fstab.qcom",
+              "/odm/etc/fstab.qcom",
+              "/vendor/etc/fstab.mt6833",
+              "/vendor/etc/fstab.emmc",
+          ];'''
+          assert old in s
+          p.write_text(s.replace(old,new))
           PY
       - name: Build ARM64 binaries
         run: |
