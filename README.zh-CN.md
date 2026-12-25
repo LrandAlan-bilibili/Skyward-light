@@ -2,6 +2,8 @@
 
 [English](README.md) | 简体中文
 
+**原作者：** [kirklin](https://github.com/kirklin)。感谢 [Skyward Recovery](https://github.com/kirklin/skyward) 的所有[贡献者](https://github.com/kirklin/skyward/graphs/contributors)。本仓库是 Redmi Note 11R（`light`）的非官方适配项目。
+
 适用于 Redmi Note 11R（`light`）的 Skyward Recovery 0.6.1 Alpha6 测试版补丁。
 
 ## 修复内容

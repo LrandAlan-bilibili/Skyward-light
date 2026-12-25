@@ -2,6 +2,8 @@
 
 English | [简体中文](README.zh-CN.md)
 
+**Original project:** [Skyward Recovery](https://github.com/kirklin/skyward) by [kirklin](https://github.com/kirklin) and [contributors](https://github.com/kirklin/skyward/graphs/contributors). This repository is an unofficial Redmi Note 11R (`light`) port.
+
 
 Redmi Note 11R (`light`) | Skyward 0.6.1 | Alpha6 test build
 
