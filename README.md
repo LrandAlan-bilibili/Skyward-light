@@ -1,5 +1,8 @@
 # Skyward-light
 
+English | [简体中文](README.zh-CN.md)
+
+
 Redmi Note 11R (`light`) | Skyward 0.6.1 | Alpha6 test build
 
 This incremental patch handles FBE v2 with a metadata key directory but no explicit metadata cipher. The tester confirmed `/data` decryption on one device. Back up first: recovery may mount data writable.
